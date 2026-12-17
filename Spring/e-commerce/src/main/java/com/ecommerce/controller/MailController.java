@@ -37,7 +37,7 @@ public class MailController {
 		
 		String mailContent="<p>Dear Customer,</p>"
 						 + "<p>Please click the link below to verify your email</p>"
-						 +"<h3><a href=\"http://18.117.156.8:3000/verifyMail/"+ mail.getMail()+"/"+mail.getVerificationCode()+"\">VERIFY</a></h3>";
+						 +"<h3><a href=\"http://3.145.87.226:3000/verifyMail/"+ mail.getMail()+"/"+mail.getVerificationCode()+"\">VERIFY</a></h3>";
 		//<a href="https://www.w3schools.com">Visit W3Schools.com!</a>
 		
 		
