@@ -1,0 +1,24 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# AWS & Secrets (CRITICAL)
+*.pem
+.env
+.env.*
+
+# Dependencies & Build Outputs (All Subfolders)
+node_modules/
+target/
+build/
+coverage/
+.pnp
+.pnp.js
+
+# Logs & OS/IDE Files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+_gsdata_
+.idea/
+.vscode/
+

@@ -1,0 +1,47 @@
+services:
+    mysql_db:
+        image: mysql:8.0
+        container_name: ecommerce_mysql
+        ports:
+            - "3345:3306"
+        environment:
+            MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+            MYSQL_DATABASE: mydb
+        volumes:
+            - mysql_data:/var/lib/mysql
+        networks:
+            - ecommerce_net
+
+    backend:
+        build: ./Spring/e-commerce
+        container_name: ecommerce_backend
+        ports:
+            - "9090:9090"
+        environment:
+            - SPRING_DATASOURCE_URL=jdbc:mysql://mysql_db:3306/mydb?allowPublicKeyRetrieval=true&useSSL=false
+            - SPRING_DATASOURCE_USERNAME=root
+            - SPRING_DATASOURCE_PASSWORD=
+        depends_on:
+            - mysql_db
+        networks:
+            - ecommerce_net
+
+    frontend:
+        build: ./React/e-commerce
+        container_name: ecommerce_frontend
+        ports:
+            - "3000:3000"
+        environment:
+            - BROWSER=none
+        stdin_open: true
+        tty: true
+        depends_on:
+            - backend
+        networks:
+            - ecommerce_net
+
+volumes:
+    mysql_data:
+
+networks:
+    ecommerce_net:
